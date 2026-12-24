@@ -225,6 +225,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .card.link:hover { text-decoration: none; }
 .card h3 { font-size: 16px; margin: 8px 0 6px; }
 .card p { font-size: 14px; color: var(--soft); margin: 0; }
+.card.wide { grid-column: 1 / -1; }
 .card-icon { display: inline-grid; color: var(--accent); }
 
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -315,6 +316,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .groups { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .groups li { background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: var(--soft); }
 .groups b { color: var(--text); margin-right: 6px; }
+.groups + p { margin-top: 14px; }
 .tips { padding-left: 20px; color: var(--soft); }
 .tips li { margin-bottom: 8px; }
 
@@ -429,6 +431,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); }
 .table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+.table.wrap td:first-child { white-space: normal; width: 32%; }
 .table tr.hidden { display: none; }
 .shortcuts td:nth-child(3) { color: var(--text); font-weight: 600; white-space: nowrap; }
 .shortcuts { margin-top: 12px; }
@@ -505,6 +508,7 @@ code.copy.copied::after {
   .table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .table td { border: 0; padding: 2px 0; }
   .table td:first-child { white-space: normal; }
+  .table.wrap td:first-child { width: 100%; }
   .table:not(.shortcuts) td:nth-child(2):not(:last-child) { font-size: 13px; color: var(--muted); }
   .shortcuts tr { display: grid; grid-template-columns: 136px minmax(0, 1fr); column-gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
   .shortcuts td { border: 0; padding: 4px 2px; }

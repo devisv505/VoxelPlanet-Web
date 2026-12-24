@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoxelPlanet · Documentation</title>
-<meta name="description" content="VoxelPlanet for Unity: walkable, diggable voxel planets with caves, life, clouds and a Planet Editor. Setup, controls and a full guide.">
+<meta name="description" content="VoxelPlanet for Unity: walkable, diggable voxel planets with caves, seas and rivers, life, clouds and a Planet Editor. Setup, controls and a full guide.">
 <meta property="og:title" content="VoxelPlanet · Documentation">
 <meta property="og:description" content="Little worlds you can walk on, dig into and fly around. The full guide to VoxelPlanet for Unity.">
 <meta property="og:image" content="assets/img/cover.jpg">
@@ -39,7 +39,7 @@
   <a class="brand" href="#top">
     <img src="assets/img/favicon.svg" alt="" width="28" height="28">
     <span>VoxelPlanet</span>
-    <span class="pill">Docs · v1.0</span>
+    <span class="pill">Docs · v2.0</span>
   </a>
 
   <div class="search" role="search">
@@ -75,7 +75,7 @@
       <a class="btn btn-ghost" id="storeBtn" href="#" hidden>Asset Store</a>
     </div>
     <ul class="facts">
-      <li><b>6</b> ready-made planets</li>
+      <li><b>8</b> ready-made planets</li>
       <li><b>5</b> cave layers deep</li>
       <li><b>1,200 m</b> radius</li>
       <li>Unity <b>6000.6</b> · URP <b>17.6</b></li>
@@ -95,8 +95,10 @@
       <button role="radio" data-planet="coral" aria-checked="false" style="--c:#E889A8">Coral</button>
       <button role="radio" data-planet="violet" aria-checked="false" style="--c:#5A34B8">Violet</button>
       <button role="radio" data-planet="ash" aria-checked="false" style="--c:#6E6E7A">Ash</button>
+      <button role="radio" data-planet="lagoon" aria-checked="false" style="--c:#40B8B3">Lagoon</button>
+      <button role="radio" data-planet="tide" aria-checked="false" style="--c:#1C5E9E">Tide</button>
     </div>
-    <p class="planet-note" id="planetNote">Azure: blue seas of dust with white plates.</p>
+    <p class="planet-note" id="planetNote">Azure: blue plains with white plates, and cold seas of meltwater.</p>
   </div>
 </section>
 
@@ -112,6 +114,8 @@
       <li><a href="#playing">Playing</a>
         <ol><li><a href="#controls">Controls</a></li><li><a href="#jetpack">Jetpack and orbit</a></li></ol></li>
       <li><a href="#terrain-tool">The terrain tool</a></li>
+      <li><a href="#water">Water</a>
+        <ol><li><a href="#swimming">Swimming</a></li><li><a href="#water-digging">Digging near water</a></li><li><a href="#add-water">Adding water</a></li><li><a href="#water-material">Your own material</a></li><li><a href="#water-scripts">For scripts</a></li></ol></li>
       <li><a href="#saves">Saved games</a></li>
       <li><a href="#planet-editor">The Planet Editor</a>
         <ol><li><a href="#editor-tour">A tour</a></li><li><a href="#previews">The previews</a></li><li><a href="#settings">Settings</a></li><li><a href="#shortcuts">Shortcuts</a></li></ol></li>
@@ -131,7 +135,7 @@
 <section id="welcome" class="doc">
   <h2><span class="num">1</span>Welcome</h2>
   <p class="lead">You walk on the planet in third person, fly with a jetpack, dig down through layers of caves towards a glowing core, and zoom out to orbit to watch the whole thing turn.</p>
-  <p>You don't sculpt planets by hand. Each planet is one asset holding its settings: hills, mountains, craters, caves, colours, plants, animals and sky. The Planet Editor shows you the result while you drag the sliders. Six finished planets come with the package, so you can start playing straight away and then take them apart to see how they work.</p>
+  <p>You don't sculpt planets by hand. Each planet is one asset holding its settings: hills, mountains, craters, caves, water, colours, plants, animals and sky. The Planet Editor shows you the result while you drag the sliders. Eight finished planets come with the package, so you can start playing straight away and then take them apart to see how they work.</p>
 
   <div class="video" id="video">
     <button class="video-poster" type="button" data-youtube="o7gzmiPb120" data-title="VoxelPlanet for Unity: Six Diggable Planets and a Planet Editor" aria-label="Play the VoxelPlanet video (loads YouTube)">
@@ -146,9 +150,10 @@
     <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l6-10 4 6 2-3 6 7z"/></svg></span><h3>Round voxel terrain</h3><p>Change it anywhere. Level of detail holds up from your feet all the way out to orbit.</p></article>
     <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l9-9"/><path d="M13 5l6 6-3 3-6-6z"/></svg></span><h3>A terrain tool</h3><p>Four modes: excavate, add, flatten and level. Build towers, dig tunnels, make floors.</p></article>
     <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><h3>Five cave layers</h3><p>Each with its own colours, plants and faint light, and a molten core at the centre.</p></article>
+    <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></span><h3>Water that reacts</h3><p>Seas, lakes, rivers and waterfalls. Holes fill, lakes drain, dams hold, and caves flood.</p></article>
     <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/></svg></span><h3>Plants and animals</h3><p>Plants on the surface and in the caves, and animals that roam the surface, placed by biome.</p></article>
     <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></span><h3>A living sky</h3><p>Day and night, rounded clouds that shade the ground, fog with light shafts, a ring and moons.</p></article>
-    <article class="card"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>The Planet Editor</h3><p>A window for designing planets with live previews, checks and numbers.</p></article>
+    <article class="card wide"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>The Planet Editor</h3><p>A window for designing planets with live previews, checks and numbers.</p></article>
   </div>
 
   <div class="gallery" aria-label="Screenshots">
@@ -172,7 +177,7 @@
   </div>
   <p>You don't have to check any of this by hand. The Welcome window does it for you as soon as you import the package, and fixes most of it with one click.</p>
   <div class="callout note"><b>Starting from scratch?</b><p>Create a new project from the <span class="ui">Universal 3D</span> template in Unity Hub. In Unity 6.6 it already includes URP and every package listed above.</p></div>
-  <p class="muted">A planet has a radius of 1,200 m. The first time a planet loads, VoxelPlanet bakes its surface into a cache file of about 25 MB. That takes around a second; after that the planet starts straight away.</p>
+  <p class="muted">A planet has a radius of 1,200 m. The first time a planet loads, VoxelPlanet bakes its surface into a cache file of about 25 MB, or 35 MB with water. That takes around a second, a little longer with water; after that the planet starts straight away.</p>
 </section>
 
 <!-- ================================================================ 3 getting started -->
@@ -264,6 +269,8 @@
   </div>
   <p class="muted">Every binding lives in <code class="copy">Input/InputSystem_Actions</code>. Open it to change any of them.</p>
 
+  <p><b>Finding your way.</b> The top right corner of the on-screen display shows whether you're on the surface or in a cave layer, how high or how deep you are, and a compass. The sun rises in the east and sets in the west on every planet.</p>
+
   <h3 id="jetpack">Jetpack and orbit view</h3>
   <div class="split">
     <div>
@@ -330,9 +337,74 @@
   </div>
 </section>
 
-<!-- ================================================================ 6 saves -->
+<!-- ================================================================ 6 water -->
+<section id="water" class="doc">
+  <h2><span class="num">6</span>Water</h2>
+  <p class="lead">Planets can have seas, lakes, rivers and waterfalls. Six of the ready-made planets do, Tide most of all. Only molten Ember and burnt-out Ash are dry.</p>
+  <p>The water isn't just for looking at. It follows the ground, including the ground you change.</p>
+  <figure><img src="assets/img/water.jpg" alt="A coast on Lagoon, clear water at the shore and a darker sea behind it" loading="lazy"><figcaption>A coast on Lagoon. Water is drawn in flat triangles like the ground, clear at the shore and darker as it gets deeper.</figcaption></figure>
+
+  <h3 id="swimming">Swimming</h3>
+  <p>Walk in until the water reaches your chest and you're swimming. There are no new keys: you swim where you look, so look down and swim forward to dive. <kbd>Space</kbd> takes you up, <kbd>Left Shift</kbd> makes you faster. Let go of everything and you float to the surface.</p>
+  <ul class="groups">
+    <li><b>Air</b> The suit holds a minute of air, and a bar shows how much is left while you're under. At the surface it fills up again in about two seconds. If it runs out, the screen fades and you're back on the last dry ground you stood on, with nothing lost.</li>
+    <li><b>The jetpack</b> works in water too, at half strength. It refills slowly while you float, so you can always get out of a flooded pit.</li>
+    <li><b>The terrain tool</b> works under water as it does on land.</li>
+    <li><b>Currents</b> carry you along in rivers and floods.</li>
+  </ul>
+
+  <h3 id="water-digging">Digging near water</h3>
+  <table class="table wrap">
+    <thead><tr><th>If you do this</th><th>This happens</th></tr></thead>
+    <tbody>
+      <tr><td>Dig a hole beside the sea</td><td>It stays dry while at least a metre of ground holds the water back. Break that wall and it fills up to sea level.</td></tr>
+      <tr><td>Cut through the edge of a lake</td><td>The lake runs out until it's level with the bottom of your cut. A lake holds a real amount of water, so it can run dry. The sea never gets lower.</td></tr>
+      <tr><td>Follow the water that runs out</td><td>It finds its way downhill as a stream, fills the next hollow and makes a pond there.</td></tr>
+      <tr><td>Build across a river</td><td>Your dam holds the water back, and the bed below it runs dry.</td></tr>
+      <tr><td>Build in water</td><td>The ground takes the water's place. That's how you make islands, causeways and harbours.</td></tr>
+    </tbody>
+  </table>
+  <div class="split">
+    <figure class="shot-small"><img src="assets/img/flood.jpg" alt="Water falling through the ceiling of a cave" loading="lazy"><figcaption>What happens when you don't watch the ceiling.</figcaption></figure>
+    <div class="callout warn"><b>Watch the ceiling</b><p>If you dig from a cave into the sea or a lake above, the whole cavern floods. When water starts dripping where you're digging, there are less than four metres of rock left between you and the water. A flood runs up to about 230 m and then soaks away. Fill the hole and it stops; the water that's already in stays as an underground pond.</p></div>
+  </div>
+
+  <h3 id="add-water">Adding water to your own planet</h3>
+  <p>Open the Water tab in the Planet Editor and tick <span class="ui">Water</span>. It lowers the ground where the seas go and cuts beds for the rivers, so games that were saved on that planet won't load any more. The editor asks first.</p>
+  <table class="table wrap">
+    <thead><tr><th>Settings</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td>Cover, Sea depth, Sea size</td><td>How much of the planet is sea, how deep it is, and whether it's one ocean or many small seas.</td></tr>
+      <tr><td>Lakes, Rivers, River width</td><td>How many of the hollows hold a lake, and how many rivers run to the sea.</td></tr>
+      <tr><td>Reacts to digging</td><td>Turn it off and the water keeps its shape whatever anyone digs.</td></tr>
+      <tr><td>Lakes can run dry, Drain speed</td><td>Whether lakes lose the water that runs out, and how fast.</td></tr>
+      <tr><td>Flood height, Flood reach</td><td>How high and how far a cave flood goes. A height of zero keeps caves dry.</td></tr>
+      <tr><td>Colours, Clarity, Wave height, Flow speed, Glow</td><td>How it looks. With some glow and the right colours the same water makes good lava or acid.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="water-material">Using your own material</h3>
+  <p>Put any URP material into the <span class="ui">Material</span> slot of the Water tab, Shader Graph included, and the water is drawn with it. VoxelPlanet doesn't change your material. It moves the water in the mesh itself, so your shader doesn't have to do anything for floods or rivers. The look settings that no longer apply are greyed out.</p>
+  <p>To start from the material that comes with VoxelPlanet, click <span class="ui">Make my own copy</span>. If you write your own shader, this is what the mesh gives you:</p>
+  <table class="table wrap">
+    <thead><tr><th>Channel</th><th>What's in it</th></tr></thead>
+    <tbody>
+      <tr><td>Position, normal, tangent</td><td>In metres. The normal is smooth and points up; the tangent points along the flow.</td></tr>
+      <tr><td>UV0</td><td>Metres along the surface, for textures.</td></tr>
+      <tr><td>UV1</td><td>x: depth of the water in metres. y: distance to the shore in metres, up to 32.</td></tr>
+      <tr><td>UV2</td><td>xy: the flow in metres per second along tangent and bitangent. z: how steep it is, 0 to 1. w: what kind of water it is.</td></tr>
+      <tr><td>UV3</td><td>Only in waterfalls inside caves, for making them fall. Call <i>VPWaterFall</i> from <code>VoxelWaterInput.hlsl</code> in the vertex stage, also as a Shader Graph custom function. Without it a waterfall is drawn but stands still.</td></tr>
+      <tr><td>Colour</td><td>r: foam. g: how strong the waves are. b: 1 in caves.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="water-scripts">For scripts</h3>
+  <p><code class="copy">PlanetRuntime.TryGetWater(position, out WaterInfo info)</code> tells you whether a point is under water, and if so how deep, where the surface is, which way the water runs and what kind of water it is. PlanetRuntime also has the events <i>WaterEntered</i>, <i>WaterLeft</i>, <i>FloodStarted</i>, <i>FloodEnded</i> and <i>WaterLevelChanged</i>.</p>
+</section>
+
+<!-- ================================================================ 7 saves -->
 <section id="saves" class="doc">
-  <h2><span class="num">6</span>Saved games</h2>
+  <h2><span class="num">7</span>Saved games</h2>
   <p>Every change the player makes to the ground is saved, along with where the player is standing and the time of day. Animals aren't saved; they're placed again when the planet loads.</p>
   <div class="timeline">
     <div><b>Every 2 minutes</b><span>Autosave. Only the parts of the planet that changed are written, so it's quick.</span></div>
@@ -354,14 +426,15 @@
   <p>Each slot holds a small <code>planet.vps</code> with the player's position and the time of day, plus one <code>.vpr</code> file for every 256 m block of the planet that has been changed. The quickest way there is the <span class="ui">Show folder</span> button in the <span class="ui">Saved game</span> section of the PlanetRuntime component.</p>
 
   <h3>Saves belong to a planet's terrain</h3>
-  <p>If you change a planet's ground in the Planet Editor (its shape, caves or layers), old saves no longer fit it, and VoxelPlanet starts the planet fresh instead of loading them. Colours, plants, the sky and the clouds don't matter. The Planet Editor warns you before you save a change that would stop a save loading.</p>
-  <p><b>To start over</b>, delete the <code>slot0</code> folder, change <span class="ui">Save Slot</span> on PlanetRuntime, or untick <span class="ui">Load On Start</span> (fresh start, still saving) or <span class="ui">Enable Persistence</span> (no saving at all). After a terrain change, deleting the old slot folder is the tidy option.</p>
+  <p>If you change a planet's ground in the Planet Editor (its shape, caves or layers), old saves no longer fit it, and VoxelPlanet starts the planet fresh instead of loading them. Nothing gets lost or mixed up: the first time the new game saves, the old files move into a folder of their own inside the slot, called <code>old_</code> plus the date and time. Colours, plants, the sky and the clouds don't matter. The Planet Editor warns you before you save a change that would stop a save loading.</p>
+  <p><b>To start over</b>, delete the <code>slot0</code> folder, change <span class="ui">Save Slot</span> on PlanetRuntime, or untick <span class="ui">Load On Start</span> (fresh start, still saving) or <span class="ui">Enable Persistence</span> (no saving at all).</p>
+  <div class="callout note"><b>Going back to an old save</b><p>Put the planet's terrain back as it was, empty the slot folder and move the files from the <code>old_</code> folder into it. If you don't need them any more, you can delete those folders.</p></div>
 </section>
 
-<!-- ================================================================ 7 planet editor -->
+<!-- ================================================================ 8 planet editor -->
 <section id="planet-editor" class="doc">
-  <h2><span class="num">7</span>The Planet Editor</h2>
-  <p>This is where planets are made. Open it from <span class="ui">Tools › DEV505 › VoxelPlanet › Planet Editor</span>, by double-clicking a planet asset, or with the <span class="ui">Edit planet</span> button on PlanetRuntime.</p>
+  <h2><span class="num">8</span>The Planet Editor</h2>
+  <p>This is where planets are made. Open it from <span class="ui">Tools › DEV505 › VoxelPlanet › Planet Editor</span>, by double-clicking a planet asset, with the <span class="ui">Open in Planet Editor</span> button in its Inspector, or with the <span class="ui">Edit planet</span> button on PlanetRuntime.</p>
 
   <h3 id="editor-tour">A tour</h3>
   <p>Point at a number, or at a line in the list, to see what that part of the window does.</p>
@@ -378,7 +451,7 @@
     <li data-x="23.2" data-y="36"><b>Settings.</b> Drag a slider or type a number. Hover over a name to see what it does.</li>
     <li data-x="42" data-y="4.1"><b>Preview tabs:</b> Planet, Layers and Cross-section.</li>
     <li data-x="86" data-y="12.5"><b>The preview.</b> <i>Exact</i> means you're looking at the real game terrain, not a quick draft.</li>
-    <li data-x="79" data-y="82"><b>View bar.</b> Show or hide the atmosphere, clouds, ring, moons, plants and lamp, and move the sun.</li>
+    <li data-x="79" data-y="82"><b>View bar.</b> Show or hide the atmosphere, clouds, water, ring, moons, plants and lamp, and move the sun. It stays as you left it, also after restarting Unity.</li>
     <li data-x="36" data-y="84.4"><b>Checks.</b> Problems and advice about the current settings.</li>
     <li data-x="65.5" data-y="84.4"><b>Numbers.</b> Heights, how much is mountain or cliff, how open the caves are.</li>
     <li data-x="93.2" data-y="31"><b>Depth ladder.</b> The surface, the cave layers and the core. Click to select, drag to change a depth.</li>
@@ -398,11 +471,12 @@
   </div>
 
   <h3 id="settings">Settings</h3>
-  <p>The settings are split over six tabs, and every one has a tooltip. Pick a tab:</p>
+  <p>The settings are split over seven tabs, and every one has a tooltip. Pick a tab:</p>
   <div class="tabs settings-tabs" data-tabs>
     <div class="seg" role="tablist" aria-label="Settings tab">
       <button role="tab" aria-selected="true" data-tab="t-terrain">Terrain</button>
       <button role="tab" aria-selected="false" data-tab="t-caves">Caves</button>
+      <button role="tab" aria-selected="false" data-tab="t-water">Water</button>
       <button role="tab" aria-selected="false" data-tab="t-colours">Colours</button>
       <button role="tab" aria-selected="false" data-tab="t-life">Life</button>
       <button role="tab" aria-selected="false" data-tab="t-sky">Sky</button>
@@ -410,6 +484,7 @@
     </div>
     <div class="tab-panel" data-panel="t-terrain"><ul class="groups"><li><b>Shape</b> radius (1,200 m), core radius, build ceiling</li><li><b>Plateaus</b> raised, stepped crust</li><li><b>Hills and detail</b> roughness at two sizes</li><li><b>Mountains</b> long ranges with ridges</li><li><b>Craters</b> large and small</li></ul></div>
     <div class="tab-panel" data-panel="t-caves" hidden><ul class="groups"><li><b>Underground</b> caverns on or off, number of layers, rock under the surface, sinkholes, shafts</li><li><b>Layer 1 to 5</b> depth, open height, floor relief, open share, chamber size, own light, plants, colours</li><li><b>Core</b> colour, glow and how fast it churns</li></ul></div>
+    <div class="tab-panel" data-panel="t-water" hidden><ul class="groups"><li><b>Seas, lakes and rivers</b> how much of the planet they cover, and how deep and wide they are</li><li><b>Digging</b> whether water reacts to it, whether lakes can run dry, how high and how far caves flood</li><li><b>Look</b> colours, clarity, waves, flow and glow, or a material of your own</li></ul><p>What each setting does is under <a href="#add-water">Adding water to your own planet</a>.</p></div>
     <div class="tab-panel" data-panel="t-colours" hidden><ul class="groups"><li><b>Surface colours</b> nine named ground colours plus two for mountains</li><li><b>Colour bands</b> optional stripes that run round the planet</li></ul></div>
     <div class="tab-panel" data-panel="t-life" hidden><ul class="groups"><li><b>Plants</b> seed, number of kinds, density, 11 colours</li><li><b>Animals</b> seed, number of kinds, density, 11 colours</li></ul><img src="assets/img/editor_life.png" alt="The Life tab" loading="lazy"></div>
     <div class="tab-panel" data-panel="t-sky" hidden><ul class="groups"><li><b>Sky</b> three colours and stars</li><li><b>Atmosphere</b> rim glow, halo, shade light</li><li><b>Sun</b> day length, colour, strength</li><li><b>Clouds</b> cover, height, detail, thickness, size, colour, opacity, wind, shadow, square blocks</li><li><b>Particles in the air</b> amount, colour, size, drift, own light</li><li><b>Ring</b> and up to three <b>moons</b></li></ul><img src="assets/img/editor_sky.png" alt="Searching for cloud settings" loading="lazy"></div>
@@ -441,29 +516,30 @@
   </table>
 </section>
 
-<!-- ================================================================ 8 make a planet -->
+<!-- ================================================================ 9 make a planet -->
 <section id="make-a-planet" class="doc">
-  <h2><span class="num">8</span>Make your own planet</h2>
+  <h2><span class="num">9</span>Make your own planet</h2>
   <p>The easiest way is to start from a planet that's close to what you want and change it bit by bit, watching the preview as you go.</p>
   <div class="stepper" id="stepper">
     <div class="stepper-dots" role="tablist" aria-label="Steps"></div>
     <div class="stepper-pages">
-      <article><h4>Start from a preset</h4><p>In the Planet Editor, click <span class="ui">New › From preset</span> and pick one of the six. Give it a name. It's saved as a new <code>Planet_&lt;name&gt;</code> asset, so the original stays as it was.</p></article>
+      <article><h4>Start from a preset</h4><p>In the Planet Editor, click <span class="ui">New › From preset</span> and pick one of the eight. Give it a name. It's saved as a new <code>Planet_&lt;name&gt;</code> asset, so the original stays as it was.</p></article>
       <article><h4>Roll the dice</h4><p>Click <span class="ui">New</span> next to the seed a few times until you like the layout of the land.</p></article>
       <article><h4>Shape the ground</h4><p>On the Terrain tab, plateaus give raised, stepped crust; hills and detail roughen it; mountains form long ranges; craters punch holes. Numbers tells you how high things go and how much is steeper than 50°, which is too steep to walk comfortably.</p></article>
       <article><h4>Dig the caves</h4><p>On the Caves tab, choose the number of layers, then set each one's depth, height and how open it is. Watch <i>Crossing a quarter of the planet</i> in Numbers: it's how much digging it takes to get across that layer.</p></article>
+      <article><h4>Add water</h4><p>Do it on the Water tab, if you want any. It changes the ground, so do it before you start building on the planet.</p></article>
       <article><h4>Paint it, bring it to life, set the mood</h4><p>Colours, then Life, then Sky. Clouds, the ring and the moons are all on the Sky tab.</p></article>
       <article><h4>Clear the Checks</h4><p>Anything marked ✖ has to go before you can play. Things marked ! are advice; it's up to you.</p></article>
       <article><h4>Save, then play</h4><p>Walk around, dig a bit, fly up and press <kbd>Tab</kbd> to see it from orbit. Go back, adjust, play again.</p></article>
       <article><h4>Use it in a scene</h4><p>Make a scene for it in one click with the Welcome window's <span class="ui">New planet scene</span>, or drag the planet into the <span class="ui">Definition</span> field of PlanetRuntime in an existing scene.</p></article>
     </div>
-    <div class="stepper-nav"><button class="btn btn-ghost" id="stepPrev">Back</button><span id="stepCount">1 of 8</span><button class="btn btn-primary" id="stepNext">Next</button></div>
+    <div class="stepper-nav"><button class="btn btn-ghost" id="stepPrev">Back</button><span id="stepCount">1 of 9</span><button class="btn btn-primary" id="stepNext">Next</button></div>
   </div>
 </section>
 
-<!-- ================================================================ 9 your scene -->
+<!-- ================================================================ 10 your scene -->
 <section id="your-scene" class="doc">
-  <h2><span class="num">9</span>Your own scene</h2>
+  <h2><span class="num">10</span>Your own scene</h2>
   <p>A VoxelPlanet scene needs three things: a camera tagged <i>MainCamera</i> (VoxelPlanet makes one if it's missing), a Directional Light for the sun, and a GameObject with the <b>PlanetRuntime</b> component, which loads the planet and runs everything else. The Welcome window's New planet scene makes exactly these.</p>
   <h3>The PlanetRuntime component</h3>
   <input class="filter" type="search" placeholder="Filter fields" data-filter="#fieldTable" aria-label="Filter fields">
@@ -481,6 +557,7 @@
       <tr><td>Load On Start</td><td>Load the slot's save when the game starts.</td></tr>
       <tr><td>Autosave</td><td>Save the changes every two minutes.</td></tr>
       <tr><td>Quality</td><td>Low, Medium or High (see Performance).</td></tr>
+      <tr><td>Suit Air</td><td>Seconds the player can stay under water (60). 0 means no limit.</td></tr>
       <tr><td>Movement Dust</td><td>Dust from footsteps, landings and the jetpack near the ground.</td></tr>
       <tr><td>Camera Shake</td><td>A small shake while the jetpack fires and after a hard landing.</td></tr>
       <tr><td>Capture Cursor</td><td>Hide and lock the mouse while playing; <kbd>Esc</kbd> frees it.</td></tr>
@@ -494,9 +571,9 @@
   <p><b>Building the game</b> needs nothing special: add your scene to Build Settings, keep Resources set, and build. Each planet bakes its surface cache the first time it runs on the player's machine, in about a second.</p>
 </section>
 
-<!-- ================================================================ 10 performance -->
+<!-- ================================================================ 11 performance -->
 <section id="performance" class="doc">
-  <h2><span class="num">10</span>Performance</h2>
+  <h2><span class="num">11</span>Performance</h2>
   <p>VoxelPlanet does its heavy lifting in Burst jobs spread over all your CPU cores. If you need more speed, these make a difference, roughly in order of impact:</p>
   <table class="table">
     <thead><tr><th>Setting</th><th>Where</th><th>Effect</th></tr></thead>
@@ -507,14 +584,15 @@
       <tr><td>Plant and animal density</td><td>Planet Editor, Life</td><td>Fewer things to draw. Cave layers have their own plant setting.</td></tr>
       <tr><td>Cloud detail</td><td>Planet Editor, Sky</td><td>Bigger detail, fewer cloud triangles.</td></tr>
       <tr><td>Volumetric fog</td><td><code>Data/PostProcessing</code></td><td>Fewer <i>Steps</i> or more <i>Downsample</i> is faster.</td></tr>
+      <tr><td>Seeing through the water</td><td><code>Data/RenderResources</code></td><td>Untick <i>Water Sees Through</i> to draw water without the picture behind it. Depth and foam then come from the water itself, as on phones.</td></tr>
     </tbody>
   </table>
-  <p>Press <kbd>F4</kbd> while playing to watch frame times as you change one thing at a time. Five benchmarks play the demo scene by themselves and report how fast it ran: <i>SurfaceRun</i>, <i>OrbitDescent</i>, <i>EditStorm</i>, <i>Life</i> and the ten-minute <i>Soak</i>. Run them from <span class="ui">Window › General › Test Runner</span>, PlayMode tab, <i>BenchmarkTests</i>; they only show up when the Performance Testing package (<code>com.unity.test-framework.performance</code>) is installed. They always play the first built-in planet and use their own save slot.</p>
+  <p>Press <kbd>F4</kbd> while playing to watch frame times as you change one thing at a time. Seven benchmarks play the demo scene by themselves and report how fast it ran: <i>SurfaceRun</i>, <i>OrbitDescent</i>, <i>EditStorm</i>, <i>Life</i>, <i>CoastRun</i>, <i>Flood</i> and the ten-minute <i>Soak</i>. Run them from <span class="ui">Window › General › Test Runner</span>, PlayMode tab, <i>BenchmarkTests</i>; they only show up when the Performance Testing package (<code>com.unity.test-framework.performance</code>) is installed. They always play a built-in planet (the first one, or Lagoon and Tide for the two runs that need water) and use their own save slot.</p>
 </section>
 
-<!-- ================================================================ 11 troubleshooting -->
+<!-- ================================================================ 12 troubleshooting -->
 <section id="troubleshooting" class="doc">
-  <h2><span class="num">11</span>Troubleshooting</h2>
+  <h2><span class="num">12</span>Troubleshooting</h2>
   <input class="filter" type="search" placeholder="What do you see?" data-filter="#troubleList" aria-label="Filter problems">
   <div class="accordion" id="troubleList">
     <details><summary>Everything is pink.</summary><p>The project isn't using URP. Open <span class="ui">Tools › DEV505 › VoxelPlanet › Welcome</span> and click the button next to <i>Universal Render Pipeline in use</i>.</p></details>
@@ -523,7 +601,10 @@
     <details><summary>I can't click anything in the editor while playing.</summary><p>The game has the mouse. Press <kbd>Esc</kbd>.</p></details>
     <details><summary>My first click after Esc didn't dig.</summary><p>That's on purpose: the first click only captures the mouse again.</p></details>
     <details><summary>There's no fog and no light shafts.</summary><p>Depth Texture is off in your URP asset. The Welcome window turns it on.</p></details>
-    <details><summary>My saved game didn't load.</summary><p>The planet's terrain changed since the save was made, so VoxelPlanet started it fresh. See Saved games.</p></details>
+    <details><summary>My saved game didn't load.</summary><p>The planet's terrain changed since the save was made, so VoxelPlanet started it fresh. See Saved games. Version 2.0 gave Azure, Verdant, Coral and Violet water, which changes their ground, so games saved on those four in an earlier version don't load any more.</p></details>
+    <details><summary>Pieces of an older terrain stick out of my planet.</summary><p>The slot still holds files that a version before 2.0.0 left there. Delete the slot folder once.</p></details>
+    <details><summary>My own water material is pink, or I can't see the ground through it.</summary><p>Its shader has to be made for URP, and its surface type set to <i>Transparent</i>. Checks in the Planet Editor tells you which of the two it is.</p></details>
+    <details><summary>There's less water than I asked for.</summary><p>Lakes need hollows and rivers need room to run down to the sea. Try another seed, or more <i>Cover</i>. The Numbers panel says how many there are.</p></details>
     <details><summary>Play is greyed out in the Planet Editor.</summary><p>Look at Checks. Something is marked ✖ and needs fixing first.</p></details>
     <details><summary>The Planet Editor preview stays dark or says it's building.</summary><p>The planet is being baked; the first time takes a second or two. Press <kbd>F5</kbd> in the window or click Refresh.</p></details>
     <details><summary>Changes in the Planet Editor don't show up in the preview.</summary><p>Auto-refresh is off. Turn it on, or press Refresh.</p></details>
@@ -532,9 +613,9 @@
   <p class="empty-note" id="troubleEmpty" hidden>Nothing matches. Ask on Discord and we'll add it here.</p>
 </section>
 
-<!-- ================================================================ 12 folders -->
+<!-- ================================================================ 13 folders -->
 <section id="folders" class="doc">
-  <h2><span class="num">12</span>What's where</h2>
+  <h2><span class="num">13</span>What's where</h2>
   <p>Everything lives in one folder, so it's easy to find, move or remove. You can move the whole folder elsewhere in your project; the tools find it wherever it is.</p>
   <div class="tree">
     <details open><summary>Assets/DEV505/VoxelPlanet</summary>
@@ -547,9 +628,9 @@
         <li><details><summary>Scripts</summary>
           <ul>
             <li><span class="f">Core</span> planet settings and shared maths</li>
-            <li><span class="f">Terrain</span> voxels, meshing, level of detail, editing</li>
+            <li><span class="f">Terrain</span> voxels, meshing, level of detail, editing, water</li>
             <li><span class="f">Life</span> plants and animals</li>
-            <li><span class="f">Rendering</span> shaders, sky, clouds, fog</li>
+            <li><span class="f">Rendering</span> shaders, sky, clouds, fog, the look of water</li>
             <li><span class="f">Game</span> PlanetRuntime and the on-screen display</li>
             <li><span class="f">Player</span> movement, camera, the terrain tool, input</li>
             <li><span class="f">Persistence</span> saved games</li>
@@ -562,9 +643,9 @@
   </div>
 </section>
 
-<!-- ================================================================ 13 support -->
+<!-- ================================================================ 14 support -->
 <section id="support" class="doc">
-  <h2><span class="num">13</span>Credits and support</h2>
+  <h2><span class="num">14</span>Credits and support</h2>
   <div class="cards three">
     <a class="card link" id="mailCard" href="#"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Email support</h3><p>Tell me your Unity version, what you did just before the problem, and what the Console says.</p></a>
     <a class="card link" id="discordCard" href="#" target="_blank" rel="noopener"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Discord</h3><p>Questions, ideas, planets you've made. Come and say hi.</p></a>
