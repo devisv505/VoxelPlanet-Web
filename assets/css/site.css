@@ -59,6 +59,10 @@ p { margin: 0 0 14px; }
 code, kbd { font-family: var(--mono); }
 code { font-size: 0.86em; background: var(--code); border-radius: 6px; padding: 2px 6px; }
 code.block { display: block; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+pre.code { margin: 12px 0 20px; padding: 14px 16px; overflow-x: auto; background: var(--code); border-radius: 10px; font-size: 14px; line-height: 1.55; }
+pre.code code { background: none; padding: 0; font-size: 1em; white-space: pre; }
+pre.code i { color: var(--muted); font-style: normal; }
+.table.api td:first-child { font-family: var(--mono); font-weight: 400; font-size: 13px; overflow-wrap: anywhere; }
 kbd {
   display: inline-block; min-width: 1.6em; text-align: center;
   font-size: 0.78em; font-weight: 600; line-height: 1.7;
@@ -461,6 +465,9 @@ code.copy.copied::after {
 }
 
 /* ------------------------------------------------------------ narrow screens */
+/* Column names, said in the cells where a narrow screen hides the head of a table. */
+.phone { display: none; }
+
 @media (max-width: 1080px) {
   .hero { grid-template-columns: 1fr; padding-top: 36px; }
   .hero-planet { order: -1; }
@@ -504,6 +511,7 @@ code.copy.copied::after {
   .mouse { display: none; }
   /* phones: stack each row, name first, so nothing has to squeeze into a column */
   .table thead { display: none; }
+  .table .phone { display: inline; }
   .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
   .table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .table td { border: 0; padding: 2px 0; }

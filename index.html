@@ -39,7 +39,7 @@
   <a class="brand" href="#top">
     <img src="assets/img/favicon.svg" alt="" width="28" height="28">
     <span>VoxelPlanet</span>
-    <span class="pill">Docs · v2.0</span>
+    <span class="pill">Docs · v2.2</span>
   </a>
 
   <div class="search" role="search">
@@ -67,7 +67,7 @@
     <p class="kicker">dev505 · for Unity and URP</p>
     <h1>VoxelPlanet</h1>
     <p class="tagline">Little worlds you can walk on, dig into and fly around.</p>
-    <p class="hero-lead">A whole planet in your scene, about 7.5 km around and made of voxels, so every bit of it can be dug out or built up. This is the guide: from importing the package to building planets of your own.</p>
+    <p class="hero-lead">A whole planet in your scene, from 4 to 10 km around and made of voxels, so every bit of it can be dug out or built up. This is the guide: from importing the package to building planets of your own.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#getting-started">Get started</a>
       <a class="btn btn-ghost" href="#video">Watch the video</a>
@@ -75,9 +75,9 @@
       <a class="btn btn-ghost" id="storeBtn" href="#" hidden>Asset Store</a>
     </div>
     <ul class="facts">
-      <li><b>8</b> ready-made planets</li>
+      <li><b>10</b> ready-made planets</li>
       <li><b>5</b> cave layers deep</li>
-      <li><b>1,200 m</b> radius</li>
+      <li><b>600 to 1,600 m</b> radius</li>
       <li>Unity <b>6000.6</b> · URP <b>17.6</b></li>
     </ul>
   </div>
@@ -97,6 +97,8 @@
       <button role="radio" data-planet="ash" aria-checked="false" style="--c:#6E6E7A">Ash</button>
       <button role="radio" data-planet="lagoon" aria-checked="false" style="--c:#40B8B3">Lagoon</button>
       <button role="radio" data-planet="tide" aria-checked="false" style="--c:#1C5E9E">Tide</button>
+      <button role="radio" data-planet="pearl" aria-checked="false" style="--c:#D98FA0">Pearl</button>
+      <button role="radio" data-planet="mesa" aria-checked="false" style="--c:#D9854F">Mesa</button>
     </div>
     <p class="planet-note" id="planetNote">Azure: blue plains with white plates, and cold seas of meltwater.</p>
   </div>
@@ -118,11 +120,15 @@
         <ol><li><a href="#swimming">Swimming</a></li><li><a href="#water-digging">Digging near water</a></li><li><a href="#add-water">Adding water</a></li><li><a href="#water-material">Your own material</a></li><li><a href="#water-scripts">For scripts</a></li></ol></li>
       <li><a href="#saves">Saved games</a></li>
       <li><a href="#planet-editor">The Planet Editor</a>
-        <ol><li><a href="#editor-tour">A tour</a></li><li><a href="#previews">The previews</a></li><li><a href="#settings">Settings</a></li><li><a href="#shortcuts">Shortcuts</a></li></ol></li>
+        <ol><li><a href="#editor-tour">A tour</a></li><li><a href="#previews">The previews</a></li><li><a href="#settings">Settings</a></li><li><a href="#planet-size">Planet size</a></li><li><a href="#shortcuts">Shortcuts</a></li></ol></li>
       <li><a href="#make-a-planet">Make your own planet</a></li>
       <li><a href="#your-scene">Your own scene</a></li>
+      <li><a href="#scripting">Scripting</a>
+        <ol><li><a href="#change-ground">Changing the ground</a></li><li><a href="#ask">Asking what's where</a></li><li><a href="#events">Events</a></li><li><a href="#events-no-code">Events without code</a></li><li><a href="#components">Falling and floating</a></li><li><a href="#switches">Switches</a></li><li><a href="#own-player">Your own player</a></li><li><a href="#own-data">Your own data</a></li><li><a href="#samples">Samples</a></li></ol></li>
       <li><a href="#performance">Performance</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#addons">Add-ons</a>
+        <ol><li><a href="#use-addon">Using one</a></li><li><a href="#make-addon">Making one</a></li></ol></li>
       <li><a href="#folders">What's where</a></li>
       <li><a href="#support">Credits and support</a></li>
     </ol>
@@ -135,7 +141,7 @@
 <section id="welcome" class="doc">
   <h2><span class="num">1</span>Welcome</h2>
   <p class="lead">You walk on the planet in third person, fly with a jetpack, dig down through layers of caves towards a glowing core, and zoom out to orbit to watch the whole thing turn.</p>
-  <p>You don't sculpt planets by hand. Each planet is one asset holding its settings: hills, mountains, craters, caves, water, colours, plants, animals and sky. The Planet Editor shows you the result while you drag the sliders. Eight finished planets come with the package, so you can start playing straight away and then take them apart to see how they work.</p>
+  <p>You don't sculpt planets by hand. Each planet is one asset holding its settings: hills, mountains, craters, caves, water, colours, plants, animals and sky. The Planet Editor shows you the result while you drag the sliders. Ten finished planets come with the package, so you can start playing straight away and then take them apart to see how they work.</p>
 
   <div class="video" id="video">
     <button class="video-poster" type="button" data-youtube="o7gzmiPb120" data-title="VoxelPlanet for Unity: Six Diggable Planets and a Planet Editor" aria-label="Play the VoxelPlanet video (loads YouTube)">
@@ -177,7 +183,7 @@
   </div>
   <p>You don't have to check any of this by hand. The Welcome window does it for you as soon as you import the package, and fixes most of it with one click.</p>
   <div class="callout note"><b>Starting from scratch?</b><p>Create a new project from the <span class="ui">Universal 3D</span> template in Unity Hub. In Unity 6.6 it already includes URP and every package listed above.</p></div>
-  <p class="muted">A planet has a radius of 1,200 m. The first time a planet loads, VoxelPlanet bakes its surface into a cache file of about 25 MB, or 35 MB with water. That takes around a second, a little longer with water; after that the planet starts straight away.</p>
+  <p class="muted">A planet has a radius between 600 and 1,600 m; most of the example planets have 1,200 m. The first time a planet loads, VoxelPlanet bakes its surface into a cache file of about 25 MB, or 35 MB with water, whatever its size. That takes around a second, a little longer with water; after that the planet starts straight away.</p>
 </section>
 
 <!-- ================================================================ 3 getting started -->
@@ -399,7 +405,7 @@
   </table>
 
   <h3 id="water-scripts">For scripts</h3>
-  <p><code class="copy">PlanetRuntime.TryGetWater(position, out WaterInfo info)</code> tells you whether a point is under water, and if so how deep, where the surface is, which way the water runs and what kind of water it is. PlanetRuntime also has the events <i>WaterEntered</i>, <i>WaterLeft</i>, <i>FloodStarted</i>, <i>FloodEnded</i> and <i>WaterLevelChanged</i>.</p>
+  <p><code class="copy">PlanetRuntime.TryGetWater(position, out WaterInfo info)</code> tells you whether a point is under water, and if so how deep, where the surface is, which way the water runs and what kind of water it is. There are events for getting in and out of the water, for floods, and for lakes whose level changes. <a href="#scripting">Scripting</a> has all of it.</p>
 </section>
 
 <!-- ================================================================ 7 saves -->
@@ -409,7 +415,7 @@
   <div class="timeline">
     <div><b>Every 2 minutes</b><span>Autosave. Only the parts of the planet that changed are written, so it's quick.</span></div>
     <div><b><kbd>F5</kbd> / <kbd>F9</kbd></b><span>Save now, or load the last save.</span></div>
-    <div class="bad"><b>On quit</b><span>Nothing. If you stop Play mode straight after building something, press <kbd>F5</kbd> first.</span></div>
+    <div><b>When you leave</b><span>Closing the game, stopping Play mode or loading another scene saves too. Untick <span class="ui">Save On Exit</span> on PlanetRuntime if you don't want that.</span></div>
   </div>
 
   <h3>Where saves live</h3>
@@ -482,7 +488,7 @@
       <button role="tab" aria-selected="false" data-tab="t-sky">Sky</button>
       <button role="tab" aria-selected="false" data-tab="t-more">More</button>
     </div>
-    <div class="tab-panel" data-panel="t-terrain"><ul class="groups"><li><b>Shape</b> radius (1,200 m), core radius, build ceiling</li><li><b>Plateaus</b> raised, stepped crust</li><li><b>Hills and detail</b> roughness at two sizes</li><li><b>Mountains</b> long ranges with ridges</li><li><b>Craters</b> large and small</li></ul></div>
+    <div class="tab-panel" data-panel="t-terrain"><ul class="groups"><li><b>Size</b> Small, Medium, Standard, Large or any radius between; the other settings follow</li><li><b>Shape</b> how high you can build</li><li><b>Plateaus</b> raised, stepped crust</li><li><b>Hills and detail</b> roughness at two sizes</li><li><b>Mountains</b> long ranges with ridges</li><li><b>Craters</b> large and small</li></ul></div>
     <div class="tab-panel" data-panel="t-caves" hidden><ul class="groups"><li><b>Underground</b> caverns on or off, number of layers, rock under the surface, sinkholes, shafts</li><li><b>Layer 1 to 5</b> depth, open height, floor relief, open share, chamber size, own light, plants, colours</li><li><b>Core</b> colour, glow and how fast it churns</li></ul></div>
     <div class="tab-panel" data-panel="t-water" hidden><ul class="groups"><li><b>Seas, lakes and rivers</b> how much of the planet they cover, and how deep and wide they are</li><li><b>Digging</b> whether water reacts to it, whether lakes can run dry, how high and how far caves flood</li><li><b>Look</b> colours, clarity, waves, flow and glow, or a material of your own</li></ul><p>What each setting does is under <a href="#add-water">Adding water to your own planet</a>.</p></div>
     <div class="tab-panel" data-panel="t-colours" hidden><ul class="groups"><li><b>Surface colours</b> nine named ground colours plus two for mountains</li><li><b>Colour bands</b> optional stripes that run round the planet</li></ul></div>
@@ -497,6 +503,24 @@
     <li><b>Checks</b> marks real problems with ✖ and advice with !. Play stays disabled until the ✖ problems are fixed.</li>
     <li><b>Compare</b> shows a second preview: the saved version or any other planet, with a <i>Use theirs</i> button for each difference.</li>
     <li><span class="ui">▶ Play</span> plays the planet exactly as it is in the editor, saved or not, from the place you picked. If the terrain differs from the saved asset, saved games are switched off for that run.</li>
+  </ul>
+
+  <h3 id="planet-size">The size of a planet</h3>
+  <p>The first row of the Terrain tab is <i>Size</i>. Click one of the four buttons, or type a radius in steps of 50 m.</p>
+  <table class="table">
+    <thead><tr><th>Size</th><th>Radius</th><th>Around</th><th>Ground</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>Small</td><td>600 m<span class="phone"> radius</span></td><td>3.8 km<span class="phone"> around</span></td><td>4.5 km²<span class="phone"> of ground</span></td><td>Short games, moons, a planet you can walk around in a quarter of an hour</td></tr>
+      <tr><td>Medium</td><td>900 m<span class="phone"> radius</span></td><td>5.7 km<span class="phone"> around</span></td><td>10 km²<span class="phone"> of ground</span></td><td>Something in between</td></tr>
+      <tr><td>Standard</td><td>1,200 m<span class="phone"> radius</span></td><td>7.5 km<span class="phone"> around</span></td><td>18 km²<span class="phone"> of ground</span></td><td>Most games; all planets were this size before 2.2.0</td></tr>
+      <tr><td>Large</td><td>1,600 m<span class="phone"> radius</span></td><td>10 km<span class="phone"> around</span></td><td>32 km²<span class="phone"> of ground</span></td><td>Long journeys, more room to build</td></tr>
+    </tbody>
+  </table>
+  <figure><img src="assets/img/planet_sizes.jpg" alt="The same planet in four sizes, from small on the left to large on the right" loading="lazy"><figcaption>Verdant in the four sizes, seen from the same distance.</figcaption></figure>
+  <p>The rest of the planet follows its size: caves, the core, craters, hills, seas, moons and clouds. The line under the buttons says how many settings followed, and <span class="ui">Show</span> lists them. One Undo takes everything back.</p>
+  <ul class="tips">
+    <li>Plants, animals and your character stay as big as they are. Mountains get lower on a small planet, but not higher on a large one, so you can still climb them.</li>
+    <li>Pick the size first, then shape the planet. Another size has other ground, so games saved on the planet before don't fit any more. Their files are kept in a folder of their own inside the save slot.</li>
   </ul>
 
   <h3 id="shortcuts">Shortcuts</h3>
@@ -523,7 +547,8 @@
   <div class="stepper" id="stepper">
     <div class="stepper-dots" role="tablist" aria-label="Steps"></div>
     <div class="stepper-pages">
-      <article><h4>Start from a preset</h4><p>In the Planet Editor, click <span class="ui">New › From preset</span> and pick one of the eight. Give it a name. It's saved as a new <code>Planet_&lt;name&gt;</code> asset, so the original stays as it was.</p></article>
+      <article><h4>Start from a preset</h4><p>In the Planet Editor, click <span class="ui">New › From preset</span> and pick one of the ten. Give it a name. It's saved as a new <code>Planet_&lt;name&gt;</code> asset, so the original stays as it was.</p></article>
+      <article><h4>Choose its size</h4><p>At the top of the Terrain tab: Small, Medium, Standard or Large. The other settings follow, so do this first.</p></article>
       <article><h4>Roll the dice</h4><p>Click <span class="ui">New</span> next to the seed a few times until you like the layout of the land.</p></article>
       <article><h4>Shape the ground</h4><p>On the Terrain tab, plateaus give raised, stepped crust; hills and detail roughen it; mountains form long ranges; craters punch holes. Numbers tells you how high things go and how much is steeper than 50°, which is too steep to walk comfortably.</p></article>
       <article><h4>Dig the caves</h4><p>On the Caves tab, choose the number of layers, then set each one's depth, height and how open it is. Watch <i>Crossing a quarter of the planet</i> in Numbers: it's how much digging it takes to get across that layer.</p></article>
@@ -533,7 +558,7 @@
       <article><h4>Save, then play</h4><p>Walk around, dig a bit, fly up and press <kbd>Tab</kbd> to see it from orbit. Go back, adjust, play again.</p></article>
       <article><h4>Use it in a scene</h4><p>Make a scene for it in one click with the Welcome window's <span class="ui">New planet scene</span>, or drag the planet into the <span class="ui">Definition</span> field of PlanetRuntime in an existing scene.</p></article>
     </div>
-    <div class="stepper-nav"><button class="btn btn-ghost" id="stepPrev">Back</button><span id="stepCount">1 of 9</span><button class="btn btn-primary" id="stepNext">Next</button></div>
+    <div class="stepper-nav"><button class="btn btn-ghost" id="stepPrev">Back</button><span id="stepCount">1 of 10</span><button class="btn btn-primary" id="stepNext">Next</button></div>
   </div>
 </section>
 
@@ -556,6 +581,12 @@
       <tr><td>Save Slot</td><td>Which slot folder to use.</td></tr>
       <tr><td>Load On Start</td><td>Load the slot's save when the game starts.</td></tr>
       <tr><td>Autosave</td><td>Save the changes every two minutes.</td></tr>
+      <tr><td>Save On Exit</td><td>Save when the game closes, Play mode stops or another scene loads.</td></tr>
+      <tr><td>Player Mode</td><td>The built-in player, or <i>None</i> for a player of your own (see <a href="#own-player">Scripting</a>).</td></tr>
+      <tr><td>Focus</td><td>With Player Mode <i>None</i>: your character. The ground is detailed and solid around it.</td></tr>
+      <tr><td>Drive Camera</td><td>Off: you move the camera yourself.</td></tr>
+      <tr><td>Tool Enabled</td><td>Off: the player can't dig.</td></tr>
+      <tr><td>Debug Keys</td><td>Whether <kbd>F1</kbd>, <kbd>F3</kbd>, <kbd>F4</kbd>, <kbd>F5</kbd> and <kbd>F9</kbd> work. Switch them off for a release.</td></tr>
       <tr><td>Quality</td><td>Low, Medium or High (see Performance).</td></tr>
       <tr><td>Suit Air</td><td>Seconds the player can stay under water (60). 0 means no limit.</td></tr>
       <tr><td>Movement Dust</td><td>Dust from footsteps, landings and the jetpack near the ground.</td></tr>
@@ -571,9 +602,226 @@
   <p><b>Building the game</b> needs nothing special: add your scene to Build Settings, keep Resources set, and build. Each planet bakes its surface cache the first time it runs on the player's machine, in about a second.</p>
 </section>
 
-<!-- ================================================================ 11 performance -->
+<!-- ================================================================ 11 scripting -->
+<section id="scripting" class="doc">
+  <h2><span class="num">11</span>Scripting</h2>
+  <p>Everything a game needs from the planet is on the <code>PlanetRuntime</code> component: change the ground, ask what's where, hear when something happens, and save. For the quickest look, open <code>Samples/Scripting/Scripting.unity</code> and press Play. Every object in it is run by one short script that you can copy.</p>
+
+  <h3 id="find-planet">Finding the planet</h3>
+  <p>Put a <code>PlanetRuntime</code> field on your script and drag the planet into it, or look for it:</p>
+<pre class="code"><code>using UnityEngine;
+using DEV505.VoxelPlanet.Core;
+using DEV505.VoxelPlanet.Game;
+
+public sealed class Blast : MonoBehaviour
+{
+    public PlanetRuntime planet;
+
+    private void Awake()
+    {
+        if (planet == null) planet = FindAnyObjectByType&lt;PlanetRuntime&gt;();
+    }
+
+    public void Explode(Vector3 place) => planet.ExcavateSphere(place, 5f);
+}</code></pre>
+  <ul>
+    <li>The planet is ready from <i>Awake</i> on, for every script in the same scene. <code>planet.Initialized</code> says so.</li>
+    <li>Positions are ordinary world positions in metres, and the planet's centre is the origin. "Up" is different everywhere: ask <code>planet.UpAt(position)</code>.</li>
+    <li>Call it from the main thread, at any moment you like. A call at a bad moment or with a bad value does nothing and returns <i>false</i>. In the editor and in development builds, the first one also says so in the Console.</li>
+    <li>If your scripts are in an assembly definition of their own, reference <code>DEV505.VoxelPlanet.Game</code>, <code>.Terrain</code> and <code>.Core</code>.</li>
+  </ul>
+
+  <h3 id="change-ground">Changing the ground</h3>
+  <table class="table wrap api">
+    <thead><tr><th>Member</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>ExcavateSphere(center, radius)</td><td>Takes away the ground inside the sphere.</td></tr>
+      <tr><td>AddSphere(center, radius, material)</td><td>Fills the sphere with ground.</td></tr>
+      <tr><td>FlattenSphere(center, radius, planeNormal, material)</td><td>Makes the ground in the sphere follow the plane through its centre.</td></tr>
+      <tr><td>LevelSphere(center, radius, material)</td><td>The same, but follows the planet's curve. Good for building sites.</td></tr>
+      <tr><td>PendingEdits</td><td>How many changes are still waiting.</td></tr>
+    </tbody>
+  </table>
+  <p>The radius goes from 1.5 to 6 m. The change shows a moment later, anywhere on the planet and seen from any distance. Ground that nobody has changed before takes a few frames more, because the game works it out in the background first. Eight changes at most are made in 20 ms, so a big batch takes a little while. While the game is paused they wait.</p>
+  <p>Water needs no extra code. A hole beside a lake fills, a cut through its shore lets it out, ground across a river dams it, and a hole from the sea bed into a cave floods the cave. One planet keeps track of 256 places with changed water; holes within about 16 m of each other in the same water count as one. A game that blows more holes than that into the sea bed gets dry holes after the last one.</p>
+  <p>Two more things can be passed to all four. <code>tag</code> is a number of yours that comes back in the event, so you know which change was which. <code>maxChange</code> is how far the ground may move in one call, in metres, for ground that slowly melts or swells. Less than 0.03 counts as 0.03.</p>
+  <p>To dig at an exact speed, move the ball yourself in the <i>EditTick</i> event. It comes 50 times a second of game time, so the hole is the same at any frame rate:</p>
+<pre class="code"><code>private void OnEnable() => planet.EditTick += Dig;
+private void OnDisable() => planet.EditTick -= Dig;
+
+<i>// The shaft gets 1 metre deeper every second.</i>
+private void Dig()
+{
+    depth += 1f * PlanetConst.EditTickSeconds;
+    planet.ExcavateSphere(top - planet.UpAt(top) * depth, 2.5f);
+}</code></pre>
+
+  <h3 id="ask">Asking what's where</h3>
+  <p>These work everywhere on the planet, also where nothing is drawn and nothing is solid yet, so use them instead of <i>Physics.Raycast</i> for places far away. The ones about the ground look through water: in the sea they answer with the sea bed.</p>
+  <table class="table wrap api">
+    <thead><tr><th>Member</th><th>What it tells</th></tr></thead>
+    <tbody>
+      <tr><td>Raycast(origin, direction, maxDistance, out hit)</td><td>The first ground along a line, up to 256 m: point, normal, distance and material.</td></tr>
+      <tr><td>TryGetGround(from, maxDown, out hit)</td><td>The ground straight below. In a cave that's its floor.</td></tr>
+      <tr><td>TryGetSurface(direction, out hit)</td><td>The topmost ground in a direction from the centre, holes and heaps included.</td></tr>
+      <tr><td>TryGetDryGround(direction, out hit)</td><td>The nearest dry place with 3 m of land all round. For placing things, not for every frame.</td></tr>
+      <tr><td>IsSolid(position), DensityAt(position)</td><td>Whether a point is inside the ground, and about how deep.</td></tr>
+      <tr><td>MaterialAt(position), MaterialColor(material)</td><td>What kind of ground it is, as a number (<i>PaletteSlot</i>), and its colour.</td></tr>
+      <tr><td>LocationAt(position), AltitudeAt, DepthAt</td><td>Surface, underground or which cavern layer; height above the planet's radius; depth below the untouched ground.</td></tr>
+      <tr><td>TryGetWater(position, out info)</td><td>Whether a point is under water: how deep, where the surface is, which way it runs, what kind of water.</td></tr>
+      <tr><td>TryGetWaterSurface(direction, out info)</td><td>The water you'd see from above. <i>False</i> means there's land.</td></tr>
+      <tr><td>TryGetWaterLevel(body, out level, out naturalLevel)</td><td>The level of the sea or a lake now, and as it was made. <i>PlanetRuntime.DryLevel</i> for a lake that ran empty.</td></tr>
+      <tr><td>Radius</td><td>The planet's radius in metres. Use it instead of a number of your own: planets come in different sizes.</td></tr>
+      <tr><td>UpAt(position), HasColliderAt(position)</td><td>Up at a place; whether the ground there is solid for Unity's physics now.</td></tr>
+      <tr><td>SunPhase, SunDirection, SunElevationAt(position)</td><td>The time of day (you can set it), where the sun is, and how high it stands at a place. Below 0 it's night there.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout note"><b>In your own Burst jobs</b>
+    <p>Use <code>TerrainQuery</code> with <code>planet.Terrain.Query</code>. Take it in <i>Update</i> and complete the job before that <i>Update</i> is over, and before you ask the planet anything else: after that the ground may change under it.</p>
+  </div>
+
+  <h3 id="events">Hearing about things</h3>
+  <p>Subscribe in <i>OnEnable</i> and unsubscribe in <i>OnDisable</i>. In a handler you may call anything in this section.</p>
+  <table class="table wrap api">
+    <thead><tr><th>Event</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>TerrainEdited</td><td>After every change to the ground, the player's and yours: where, how big, with which tag, and how many cubic metres were added and removed. Inside the handler, <code>RemovedVolume(material)</code> gives the part of one kind of ground.</td></tr>
+      <tr><td>EditTick</td><td>50 times a second, before changes are made.</td></tr>
+      <tr><td>WaterEntered, WaterLeft</td><td>The player got into the water, or out of it.</td></tr>
+      <tr><td>FloodStarted, FloodEnded</td><td>Water broke into a cave; it stopped rising.</td></tr>
+      <tr><td>WaterLevelChanged</td><td>A lake stands higher or lower than before.</td></tr>
+      <tr><td>AirRanOut</td><td>The player has no air left and is about to be brought back to land.</td></tr>
+      <tr><td>LocationChanged</td><td>The player went from the surface underground, or into another cavern layer.</td></tr>
+      <tr><td>PlayerStepped, PlayerLanded, JetpackChanged</td><td>For sounds: a foot came down (on what, how deep in water), a landing (how hard), the jetpack.</td></tr>
+      <tr><td>ToolStrokeChanged, ToolModeChanged</td><td>The tool started or stopped, or has another mode.</td></tr>
+      <tr><td>OrbitViewChanged</td><td>The camera flies out to orbit, or back.</td></tr>
+      <tr><td>GameSaving, GameSaved, GameLoaded</td><td>See <i>Saving your own data</i> below.</td></tr>
+    </tbody>
+  </table>
+<pre class="code"><code><i>// Counts ore. One change can go through several layers, so ask for the kind you want.</i>
+private void OnEnable() => planet.TerrainEdited += OnEdited;
+private void OnDisable() => planet.TerrainEdited -= OnEdited;
+
+private void OnEdited(in TerrainEdit edit) =>
+    rock += planet.RemovedVolume(PaletteSlot.Rock);</code></pre>
+
+  <h3 id="events-no-code">Events without code</h3>
+  <div class="split">
+    <figure class="shot-small"><img src="assets/img/planet_events.png" alt="The Planet Events component with an alarm sound connected to the start and the end of a flood" loading="lazy"><figcaption>An alarm that plays while a cave floods.</figcaption></figure>
+    <div>
+      <p>Want an alarm when a cave floods, or a map that shows up in orbit? The <i>Planet Events</i> component does that without a script.</p>
+      <ol>
+        <li>Select an object in your scene and choose <span class="ui">Add Component › DEV505 › VoxelPlanet › Planet Events</span>. It finds the planet by itself.</li>
+        <li>Click <b>+</b> beside the event you want.</li>
+        <li>Drag an object from the Hierarchy into the empty field. In the list to the right of it, pick what the object should do, for example <i>AudioSource › Play ()</i>.</li>
+      </ol>
+      <p>A filled dot marks the events in use. Rest the mouse on a line to read more about it.</p>
+      <p>Some events pass on a value, and a small label says which. To use it, pick the method from the <i>Dynamic</i> part at the top of the list. <i>Orbit view</i> with the dynamic <i>GameObject › SetActive</i> shows an object in orbit and hides it on the way back.</p>
+    </div>
+  </div>
+  <ul>
+    <li><i>Ground dug</i> and <i>Ground built</i> come many times a second while the tool works. For a digging sound use <i>Terrain tool</i>, which says when it starts and when it stops.</li>
+    <li>With a player of your own you still get the events for the ground, floods, places and saves. The others need the built-in player.</li>
+  </ul>
+
+  <h3 id="components">Things that fall, stand and float</h3>
+  <p>Unity pulls everything down along the world's Y axis, which is wrong on a round planet. Three components, under <span class="ui">Add Component › DEV505 › VoxelPlanet</span>, take care of it. None needs a line of code.</p>
+  <table class="table wrap">
+    <thead><tr><th>Component</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Planet Gravity</td><td>Pulls a Rigidbody towards the planet's centre. With <i>Align upright</i> it also stands up straight. With <i>Floats</i> it rises in water, rides the waves, drifts down rivers and goes up with a flood in a cave.</td></tr>
+      <tr><td>Planet Surface Snap</td><td>Puts an object on the ground when the game starts. Place it roughly, anywhere around the origin. With <i>On water</i> it lands on the water instead, for a buoy or a jetty.</td></tr>
+      <tr><td>Planet Anchor</td><td>Keeps the ground solid around an object, wherever the player is: for a crate left on the other side of the planet, a creature, or a second player. Seven work at a time; one more waits for a free place.</td></tr>
+    </tbody>
+  </table>
+  <div class="split">
+    <figure class="shot-small"><img src="assets/img/planet_gravity.png" alt="The Planet Gravity component of a crate that floats" loading="lazy"><figcaption>A crate that floats.</figcaption></figure>
+    <div>
+      <p>The card on top of each component shows which planet it works with. Leave <i>Planet</i> empty and it takes the one in the scene.</p>
+      <p>While the game runs, the card also says what the object does now. A body with Planet Gravity is <i>held</i> when nobody is near, <i>asleep</i> when it lies still, or <i>in water</i>. An anchor is <i>working</i> or <i>waiting</i>. Planet Surface Snap has a <span class="ui">Snap now</span> button there, which puts the object on the ground again.</p>
+      <p>Planet Gravity warns you when the Rigidbody is kinematic, because then nothing pulls it, and when the object has no collider to land on.</p>
+    </div>
+  </div>
+  <div class="callout note"><b>Why things wait</b>
+    <p>The ground has colliders only within about 50 m of the player and around anchors. Anything with Planet Gravity that is further away stays where it is, asleep, and falls as soon as somebody comes near. So nothing ever drops through the planet.</p>
+  </div>
+
+  <h3 id="switches">Switching off what you don't need</h3>
+  <table class="table wrap api">
+    <thead><tr><th>Setting</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>showHud</td><td>Off: no built-in display. For your own, read <i>Location</i>, <i>Tool.Mode</i>, <i>Tool.Radius</i>, <i>Player.Fuel</i>, <i>AirLeft</i>, <i>FloodAlert</i>, <i>CameraUnderWater</i> and <i>PlayTime</i>.</td></tr>
+      <tr><td>debugKeys</td><td>Off: the F keys do nothing. Do this for a release.</td></tr>
+      <tr><td>toolEnabled</td><td>Off: the player can't dig, and the tool's outline and panel are gone.</td></tr>
+      <tr><td>InputEnabled</td><td><i>False</i>: the player stands still and the mouse is free. For menus and dialogues. The game goes on; to stop it too, set <i>Time.timeScale</i> to 0.</td></tr>
+      <tr><td>driveCamera</td><td>Off: the camera is yours. Give it a far plane of at least 12,000 m.</td></tr>
+      <tr><td>suitAir</td><td>0: no air limit and no fade under water. For your own rules, watch <i>Player.HeadUnderWater</i>.</td></tr>
+      <tr><td>useScriptedInput, scriptedInput</td><td>Moves the built-in player from your code: other keys, a touch screen, an AI.</td></tr>
+    </tbody>
+  </table>
+  <p>There's also <code>TeleportPlayer(position, forward)</code>, <code>TeleportPlayerToSurface(direction)</code>, <code>SetOrbitView(on)</code> and <code>LampOn</code>.</p>
+
+  <h3 id="own-player">A player of your own</h3>
+  <ol>
+    <li>Set <span class="ui">Player Mode</span> on PlanetRuntime to <i>None</i>. The astronaut, the tool and the built-in camera are gone. The planet, its water, life, sky and saves go on as before.</li>
+    <li>Make your character a Rigidbody with <i>Planet Gravity</i>, and drag it into <span class="ui">Focus</span>. The ground is detailed and solid around it.</li>
+    <li>Put it on the ground at the start with <code>TryGetSpawnPoint(out position, out up)</code>, or with <code>TryGetSavedPlayerPose(out position, out forward)</code> after a load.</li>
+    <li>Move your camera yourself. The planet draws for wherever it is.</li>
+  </ol>
+  <p>Unity's <i>CharacterController</i> can't walk around a planet, because for it up is always the world's Y axis. <code>Samples/Scripting/OwnPlayer.unity</code> has a complete small player and camera to start from.</p>
+
+  <h3 id="own-data">Saving your own data</h3>
+  <p>Write a file of your own into the save's folder when <i>GameSaving</i> comes, and read it when a game was loaded. It then belongs to that save and moves along with it.</p>
+<pre class="code"><code>private string FilePath => Path.Combine(planet.SaveDirectory, "score.txt");
+
+private void OnEnable()  { planet.GameSaving += Write; planet.GameLoaded += Read; }
+private void OnDisable() { planet.GameSaving -= Write; planet.GameLoaded -= Read; }
+
+private void Start()
+{
+    <i>// A game that is loaded at the start is loaded before any Start.</i>
+    if (planet.LoadedFromSave) Read();
+}
+
+private void Write()
+{
+    Directory.CreateDirectory(planet.SaveDirectory);
+    File.WriteAllText(FilePath, score.ToString());
+}
+
+private void Read() =>
+    score = File.Exists(FilePath) ? int.Parse(File.ReadAllText(FilePath)) : 0;</code></pre>
+  <table class="table wrap api">
+    <thead><tr><th>Member</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>SaveGame()</td><td>Saves over the next few frames. The game doesn't stutter. <i>GameSaved</i> then tells you whether it worked, and if not, why.</td></tr>
+      <tr><td>SaveGameNow()</td><td>Saves and waits for the files. Digging that still waits its turn (<i>PendingEdits</i>) isn't in it. For <i>Save and quit</i>, and always before you load another scene: while a scene is being closed, your script may be gone before it hears of the save.</td></tr>
+      <tr><td>LoadGame()</td><td>Loads the slot at the start of the next frame. <i>False</i>: there's no save that fits this planet.</td></tr>
+      <tr><td>HasSave, LoadedFromSave, IsSaving, PlayTime</td><td>Whether there's a save, whether this game came from it, whether one is being written, and the seconds played.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="samples">The samples</h3>
+  <table class="table wrap">
+    <thead><tr><th>Script</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>ResourceCounter</td><td>Counts what is dug, per kind of ground, and keeps the count in the saved game.</td></tr>
+      <tr><td>ExplosiveCharge</td><td>Press <kbd>G</kbd> to throw it. It blows a hole after three seconds. Try it on the shore.</td></tr>
+      <tr><td>DiggingMachine</td><td>Sinks a shaft at a steady speed and stops in water.</td></tr>
+      <tr><td>FloatingCrate</td><td>Floats, drifts, and calls out when a cave nearby is flooded.</td></tr>
+      <tr><td>SurfaceBeacon</td><td>Lands on the ground and lights up at night.</td></tr>
+      <tr><td>OwnPlayer, OwnPlayerCamera</td><td>A player and a camera that aren't the package's, and a crate on the far side of the planet with an anchor.</td></tr>
+    </tbody>
+  </table>
+  <p>If you don't need them, delete <code>Samples</code>. Nothing else uses it.</p>
+  <div class="callout note"><b>What stays the same</b>
+    <p>Everything in this section keeps its name and meaning in all 2.x versions, and so does what <a href="#addons">add-ons</a> use. Other public classes, such as <i>TerrainSystem</i> or <i>ChunkManager</i>, are there for the tests and the editor and can change in any update.</p>
+  </div>
+</section>
+
+<!-- ================================================================ 12 performance -->
 <section id="performance" class="doc">
-  <h2><span class="num">11</span>Performance</h2>
+  <h2><span class="num">12</span>Performance</h2>
   <p>VoxelPlanet does its heavy lifting in Burst jobs spread over all your CPU cores. If you need more speed, these make a difference, roughly in order of impact:</p>
   <table class="table">
     <thead><tr><th>Setting</th><th>Where</th><th>Effect</th></tr></thead>
@@ -590,9 +838,9 @@
   <p>Press <kbd>F4</kbd> while playing to watch frame times as you change one thing at a time. Seven benchmarks play the demo scene by themselves and report how fast it ran: <i>SurfaceRun</i>, <i>OrbitDescent</i>, <i>EditStorm</i>, <i>Life</i>, <i>CoastRun</i>, <i>Flood</i> and the ten-minute <i>Soak</i>. Run them from <span class="ui">Window › General › Test Runner</span>, PlayMode tab, <i>BenchmarkTests</i>; they only show up when the Performance Testing package (<code>com.unity.test-framework.performance</code>) is installed. They always play a built-in planet (the first one, or Lagoon and Tide for the two runs that need water) and use their own save slot.</p>
 </section>
 
-<!-- ================================================================ 12 troubleshooting -->
+<!-- ================================================================ 13 troubleshooting -->
 <section id="troubleshooting" class="doc">
-  <h2><span class="num">12</span>Troubleshooting</h2>
+  <h2><span class="num">13</span>Troubleshooting</h2>
   <input class="filter" type="search" placeholder="What do you see?" data-filter="#troubleList" aria-label="Filter problems">
   <div class="accordion" id="troubleList">
     <details><summary>Everything is pink.</summary><p>The project isn't using URP. Open <span class="ui">Tools › DEV505 › VoxelPlanet › Welcome</span> and click the button next to <i>Universal Render Pipeline in use</i>.</p></details>
@@ -608,22 +856,56 @@
     <details><summary>Play is greyed out in the Planet Editor.</summary><p>Look at Checks. Something is marked ✖ and needs fixing first.</p></details>
     <details><summary>The Planet Editor preview stays dark or says it's building.</summary><p>The planet is being baked; the first time takes a second or two. Press <kbd>F5</kbd> in the window or click Refresh.</p></details>
     <details><summary>Changes in the Planet Editor don't show up in the preview.</summary><p>Auto-refresh is off. Turn it on, or press Refresh.</p></details>
+    <details><summary>Importing VoxelPlanet changed the files in my Assets/Settings folder.</summary><p>Versions before 2.1 did that in projects made from Unity's URP template. Put the folder back from a backup or version control, then import 2.1 or newer. It keeps its settings in its own folder.</p></details>
+    <details><summary>My add-on stopped compiling after an update to 2.0.</summary><p>2.0 came without add-on support. Update to 2.1: add-ons made for 1.1 work with it as they are.</p></details>
     <details><summary>The Console says a layer is missing.</summary><p>Open the Welcome window and click <i>Add</i> next to Layers.</p></details>
   </div>
   <p class="empty-note" id="troubleEmpty" hidden>Nothing matches. Ask on Discord and we'll add it here.</p>
 </section>
 
-<!-- ================================================================ 13 folders -->
+<!-- ================================================================ 14 add-ons -->
+<section id="addons" class="doc">
+  <h2><span class="num">14</span>Add-ons</h2>
+  <p>An add-on is a separate package that extends VoxelPlanet, for example with another look for the terrain, or with its own grass and trees. You need VoxelPlanet 2.1 or newer, or 1.1; 2.0 has no add-ons. Add-ons made for 1.1 work in 2.1 as they are.</p>
+
+  <h3 id="use-addon">Using one</h3>
+  <ol>
+    <li>Import it like any other package.</li>
+    <li>Open <span class="ui">Tools › DEV505 › VoxelPlanet › Welcome</span>. It lists every add-on in the project and says whether it fits this version.</li>
+    <li>In the Planet Editor, open the <span class="ui">Colours</span> tab, find <i>Terrain style</i> and pick the add-on's style, or press <i>New</i> to make one.</li>
+    <li>A <span class="ui">Style</span> tab appears with the style's own settings. <i>Clear</i> in the Colours tab goes back to VoxelPlanet's look.</li>
+  </ol>
+  <p>A style changes how the ground is drawn, never its shape, so saved games keep loading when you add, change or remove one. If you remove the add-on, its planets are drawn with VoxelPlanet's own look again.</p>
+
+  <h3 id="make-addon">Making one</h3>
+  <p>This part is for programmers. An add-on uses these and nothing else from the package's code:</p>
+  <table class="table wrap api">
+    <thead><tr><th>You write</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>TerrainStyle</td><td>Makes the material the terrain is drawn with. A planet points at it with <i>PlanetDefinition.terrainStyle</i>. It can ask the terrain for smooth normals and for blending between kinds of ground.</td></tr>
+      <tr><td>TerrainStyleCompanion</td><td>An object the game keeps for a planet in play, to grow grass or trees on it. Each frame the game calls <i>Prepare</i> and <i>Draw</i> with a <i>TerrainFrame</i>: the camera, the quality and what was dug.</td></tr>
+      <tr><td>ITerrainGroundUser</td><td>On your companion: hands you the ground as a <i>PlanetGround</i>, which your jobs can ask for height, normal, kind of ground and whether the player changed it.</td></tr>
+      <tr><td>A shader with VoxelPlanet.hlsl</td><td>Gives your shader the planet's lighting, cave darkness, cloud shadows and the terrain's vertex format. Names that start with <i>VP</i> are yours to use; <i>VPI_</i> is not.</td></tr>
+      <tr><td>TerrainStyleEditor</td><td>Editor only. The rows of the Style tab. Without it, every field of your style gets a plain row.</td></tr>
+      <tr><td>VoxelPlanetAddOn.json</td><td>Your add-on's name, its version and the oldest VoxelPlanet it works with, for the Welcome window.</td></tr>
+    </tbody>
+  </table>
+  <p>On planets with water an add-on needs nothing extra: shores look like the planet's subsoil to it, and the ground in and beside the water counts as changed, so nothing grows in a lake. Since 2.1 you can ask <code>PlanetGround.IsShore</code> and <code>PlanetGround.NearWater</code> yourself.</p>
+  <p>The <a href="assets/VoxelPlanet_User_Guide.pdf" download>PDF guide</a> has the rest: the folder layout, the manifest, what a terrain shader needs, and a ready-made checker for projects where VoxelPlanet is missing.</p>
+</section>
+
+<!-- ================================================================ 15 folders -->
 <section id="folders" class="doc">
-  <h2><span class="num">13</span>What's where</h2>
+  <h2><span class="num">15</span>What's where</h2>
   <p>Everything lives in one folder, so it's easy to find, move or remove. You can move the whole folder elsewhere in your project; the tools find it wherever it is.</p>
   <div class="tree">
     <details open><summary>Assets/DEV505/VoxelPlanet</summary>
       <ul>
         <li><span class="f">Data</span> the planets, RenderResources, PostProcessing</li>
-        <li><span class="f">Documentation</span> the PDF guide</li>
+        <li><span class="f">Documentation</span> the PDF guide, and the checker template for add-on authors</li>
         <li><span class="f">Input</span> the player's controls</li>
         <li><span class="f">Models</span> the astronaut and the terrain tool</li>
+        <li><span class="f">Samples</span> two scenes and short scripts that show the scripting API; can be deleted</li>
         <li><span class="f">Scenes</span> Demo, the demo scene (start here)</li>
         <li><details><summary>Scripts</summary>
           <ul>
@@ -643,9 +925,9 @@
   </div>
 </section>
 
-<!-- ================================================================ 14 support -->
+<!-- ================================================================ 16 support -->
 <section id="support" class="doc">
-  <h2><span class="num">14</span>Credits and support</h2>
+  <h2><span class="num">16</span>Credits and support</h2>
   <div class="cards three">
     <a class="card link" id="mailCard" href="#"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h3>Email support</h3><p>Tell me your Unity version, what you did just before the problem, and what the Console says.</p></a>
     <a class="card link" id="discordCard" href="#" target="_blank" rel="noopener"><span class="card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Discord</h3><p>Questions, ideas, planets you've made. Come and say hi.</p></a>

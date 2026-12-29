@@ -9,8 +9,10 @@ const PLANETS = {
   coral:   { note: 'Coral: pink highlands, cream craters, a clear turquoise sea and many small moons.', seed: 41, sea: { cover: 0.3, shallow: 0x5fe8d2, deep: 0x126a8c }, low: 0xe889a8, plate: 0xf7c7d6, cliff: 0xc4607f, mountain: 0xa8506e, peak: 0xfff1dc, crater: 0xf7e6c4, rim: 0xff9eb8, clouds: 0xffe8f0, cover: 0.4, plates: 0.28, mountains: 0.12, craters: 14, ring: null, moons: [0xd9c2b0, 0xb8a0a8, 0xe6d0b8] },
   violet:  { note: 'Violet: purple plains veined with gold, and water that glows faintly.', seed: 59, sea: { cover: 0.18, shallow: 0x3fe0d0, deep: 0x10306e }, low: 0x5a34b8, plate: 0xe6b84d, cliff: 0xa87a2a, mountain: 0x3a2470, peak: 0xf2d27a, crater: 0x3a1f7a, rim: 0xd99aff, clouds: 0xe8dcff, cover: 0.3, plates: 0.3, mountains: 0.13, ring: [0xe6b84d, 0xfff0b8, 0xb8862a], tilt: 9, moons: [] },
   ash:     { note: 'Ash: charcoal crust with glowing red craters.', seed: 71, low: 0x4a4a55, plate: 0x6e6e7a, cliff: 0x33333c, mountain: 0x2e2c33, peak: 0x8c8a96, crater: 0xe8402a, rim: 0xff6640, clouds: 0x8c8894, cover: 0.6, plates: 0.5, mountains: 0.1, craters: 12, glow: true, ring: null, moons: [0x8a8a96, 0xb85a4a] },
-  lagoon:  { note: 'Lagoon: green hills like Verdant, with more lakes and rivers.', seed: 38, sea: { cover: 0.4, shallow: 0x40b8b3, deep: 0x084073 }, low: 0x3fa05a, plate: 0x1f6f6b, cliff: 0x175450, mountain: 0x4f7a5e, peak: 0xcfe6b8, crater: 0x8ed36b, rim: 0x8cffa6, clouds: 0xf2fffa, cover: 0.55, plates: 0.22, mountains: 0.24, ring: [0x6fb7f2, 0x9fe0ff, 0x4f9fe0], tilt: 24, moons: [0x2f9f8f] },
+  lagoon:  { note: 'Lagoon: golden islands and ring-shaped atolls in a shallow turquoise sea.', seed: 93, sea: { cover: 0.5, shallow: 0x7cf0da, deep: 0x0f8fa6 }, low: 0xebcb86, plate: 0x7db856, cliff: 0xc9824e, mountain: 0xb96f45, peak: 0xffe9be, crater: 0xf3dda6, rim: 0x59f2e6, clouds: 0xffffff, cover: 0.28, plates: 0.3, mountains: 0.1, craters: 20, ring: null, moons: [0xffe6c0, 0xf2a88c] },
   tide:    { note: 'Tide: close to half of it lies under a deep blue ocean.', seed: 242, sea: { cover: 0.45, shallow: 0x35c9c4, deep: 0x0b2f66 }, low: 0x2b6fd6, plate: 0xf2f4fa, cliff: 0xa9c2e8, mountain: 0x5e7fb8, peak: 0xffffff, crater: 0x1b3f9e, rim: 0x73bfff, clouds: 0xffffff, cover: 0.25, plates: 0.2, mountains: 0.2, ring: [0x6fb7f2, 0xeaf4ff, 0x3f7fd9], tilt: 14, moons: [] },
+  pearl:   { note: 'Pearl: a small world, half as wide as the others, with milky seas and two near moons.', size: 0.62, seed: 107, sea: { cover: 0.3, shallow: 0xbff2e4, deep: 0x3e8f9c }, low: 0xf1e4d3, plate: 0xd98fa0, cliff: 0xa85d78, mountain: 0x9b6a86, peak: 0xffffff, crater: 0xbfe3da, rim: 0xffccb8, clouds: 0xfff4f0, cover: 0.35, plates: 0.24, mountains: 0.17, ring: null, moons: [0xe8d8e4, 0x8fc9c2] },
+  mesa:    { note: 'Mesa: the largest one, with stepped red tablelands and long rivers to a green sea.', size: 1.08, seed: 131, sea: { cover: 0.24, shallow: 0x57d6b4, deep: 0x0e5c62 }, low: 0xd9854f, plate: 0xb4472f, cliff: 0x7d2f2b, mountain: 0x6e3234, peak: 0xf3d3a8, crater: 0xe9b77a, rim: 0xffad6b, clouds: 0xfff0dc, cover: 0.32, plates: 0.46, mountains: 0.14, ring: [0xd9a070, 0xf6ddb4, 0xa8553a], tilt: 12, moons: [0xc9a08a] },
 };
 
 // ------------------------------------------------------------------ noise
@@ -332,7 +334,7 @@ if (renderer) {
     });
     if (switchT < 1) {
       switchT = Math.min(1, switchT + dt * 2.2);
-      const s = 0.85 + 0.15 * (1 - Math.pow(1 - switchT, 3));
+      const s = (0.85 + 0.15 * (1 - Math.pow(1 - switchT, 3))) * (PLANETS[name].size || 1);
       world.scale.setScalar(s);
     }
     renderer.render(scene, camera);
