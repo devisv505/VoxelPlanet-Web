@@ -60,7 +60,7 @@ var SITE = {
 An empty value hides its button: the **Asset Store** button (next to *Download the PDF guide* at the
 top) and the **Email support** card under *Credits and support* stay hidden until you fill them in.
 
-The version shown in the header ("Docs · v2.0") is plain text in `index.html`.
+The version shown in the header ("Docs · v3.0") is plain text in `index.html`.
 
 ## Updating the content
 
@@ -71,7 +71,7 @@ The version shown in the header ("Docs · v2.0") is plain text in `index.html`.
 - **Screenshots** are in `assets/img`. Most are the same pictures as the PDF guide
   (`Docs/AssetStore/images` in the Unity project). `editor_planet.png` is a crop of
   `editor_terrain.png`.
-- **The 3D planet** in the header is `assets/js/planet.js`. The ten presets and their colours are in
+- **The 3D planet** in the header is `assets/js/planet.js`. The twelve planets and their colours are in
   the `PLANETS` list at the top. three.js loads from the jsDelivr CDN. If WebGL or the CDN isn't
   available, the page shows `assets/img/orbit.jpg` in its place.
 
